@@ -700,6 +700,9 @@
 .master-dashboard .grid-2 > .card { min-width: 0; margin-bottom: 0; }
 .master-dashboard .chart-box { height: 265px; }
 .master-dashboard .chart-scroll { max-width: 100%; }
+.master-dashboard .grid-2 > .daily-transactions-card { padding: 12px; }
+.master-dashboard .grid-2 > .daily-transactions-card h4 { margin: 0 0 6px; }
+.master-dashboard .daily-transactions-card .chart-box { height: 315px; }
 
 .master-dashboard .report-filter label { color: #66746b; font-size: 11px; font-weight: 650; }
 .master-dashboard .report-filter input { min-height: 42px; border-color: #dfe8e1; border-radius: 8px; font-size: 13px; }
@@ -720,6 +723,8 @@
   .master-dashboard .reports-card,
   .master-dashboard .grid-2 > .card { padding: 16px; }
   .master-dashboard .chart-box { height: 235px; }
+  .master-dashboard .grid-2 > .daily-transactions-card { padding: 10px; }
+  .master-dashboard .daily-transactions-card .chart-box { height: 295px; }
 }
 
 @media (max-width: 520px) {
@@ -729,6 +734,7 @@
   .master-dashboard .stat-top { flex-direction: row; align-items: center; }
   .master-dashboard .stat-metrics { margin-top: 13px; }
   .master-dashboard .chart-box { min-width: 0; height: 220px; }
+  .master-dashboard .daily-transactions-card .chart-box { height: 275px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -30,6 +30,29 @@ export const getMonthlyTransactions = async () => {
   return res.json();
 };
 
+export const getReportData = async ({ report, search = "", from = "", to = "", merchantType = "", merchantId = "" }) => {
+  const params = new URLSearchParams({ report, search, from, to });
+  if (merchantType) params.set("merchant_type", merchantType);
+  if (merchantId) params.set("merchant_id", merchantId);
+  const res = await fetch(`${BASE_URL}/admin/reports/list.php?${params.toString()}`);
+  const payload = await res.json();
+  if (!res.ok || payload.status !== "success") {
+    throw new Error(payload.message || "Unable to load report data");
+  }
+  return payload.data || [];
+};
+
+export const getExecutivesReport = async ({ executiveId = "", search = "" } = {}) => {
+  const params = new URLSearchParams({ search });
+  if (executiveId) params.set("executive_id", executiveId);
+  const res = await fetch(`${BASE_URL}/admin/reports/executives.php?${params.toString()}`);
+  const payload = await res.json();
+  if (!res.ok || payload.status !== "success") {
+    throw new Error(payload.message || "Unable to load executive report data");
+  }
+  return payload.data;
+};
+
 export const getPendingFunds = async () => {
   const res = await fetch(`${BASE_URL}/dashboard/pending-funds.php`);
   return res.json();

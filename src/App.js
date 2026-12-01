@@ -54,6 +54,7 @@ import CustomerSellerPurchase from './pages/seller/CustomerSellerPurchase';
 import CustomerServicePurchase from './pages/service/CustomerServicePurchase';
 import ScanQR from './pages/customer/ScanQR';
 import ShopDetails from './pages/customer/ShopDetails';
+import Reports from './pages/admin/Reports';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -137,6 +138,14 @@ function App() {
             element={
               <RoleProtectedRoute user={user} allowedRoles={['admin']}>
                 <MasterDashboard />
+              </RoleProtectedRoute>
+            }
+          />
+          <Route
+            path="super-admin/reports"
+            element={
+              <RoleProtectedRoute user={user} allowedRoles={['admin']}>
+                <Reports />
               </RoleProtectedRoute>
             }
           />

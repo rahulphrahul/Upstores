@@ -21,6 +21,7 @@ import {
   ShoppingCart,
   Wallet,
   CreditCard,
+  FileBarChart,
   MessageSquare,
   LogOut,
 } from "lucide-react";
@@ -68,6 +69,7 @@ const menus = {
     { name: "Enquiries", path: "/dashboard/super-admin/enquiries", icon: <MessageSquare {...iconStyle} /> },
     { name: "Bank Details", path: "/dashboard/super-admin/company-bank-details", icon: <CreditCard {...iconStyle} /> },
     { name: "Wallet Management", path: "/dashboard/super-admin/wallet-management", icon: <Wallet  {...iconStyle} /> },
+    { name: "Reports", path: "/dashboard/super-admin/reports", icon: <FileBarChart {...iconStyle} /> },
     { name: "Settings", path: "/dashboard/super-admin/settings", icon: <Settings {...iconStyle} /> },
   ],
 

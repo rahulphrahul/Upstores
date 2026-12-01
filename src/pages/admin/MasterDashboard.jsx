@@ -202,20 +202,19 @@ const loadFundReports = async () => {
         }),
       })
     );
-    dailyChart.set("paddingRight", 10);
-    dailyChart.set("paddingLeft", 10);
-    dailyChart.set("paddingTop", 10);
-    dailyChart.set("paddingBottom", 20);
+    dailyChart.set("paddingRight", 3);
+    dailyChart.set("paddingLeft", 3);
+    dailyChart.set("paddingTop", 4);
+    dailyChart.set("paddingBottom", 38);
     dailyChart.set("panX", true);
     dailyChart.set("wheelX", "panX");
 
-    if (window.innerWidth < 768) {
-      dailyXAxis.get("renderer").labels.template.setAll({
-        rotation: -45,
-        centerY: am5.p50,
-        centerX: am5.p100,
-      });
-    }
+    dailyXAxis.get("renderer").labels.template.setAll({
+      rotation: -90,
+      centerY: am5.p50,
+      centerX: am5.p100,
+      fontSize: 9,
+    });
 
     const dailyYAxis = dailyChart.yAxes.push(
       am5xy.ValueAxis.new(dailyRoot, {
@@ -656,7 +655,7 @@ console.log("dashbiard data",dashboardData);
       </div>
 
       <div className="grid-2">
-        <div className="card">
+        <div className="card daily-transactions-card">
           <h4>Daily Transactions</h4>
           <div className="chart-scroll">
             <div ref={dailyChartDiv} className="chart-box" />
