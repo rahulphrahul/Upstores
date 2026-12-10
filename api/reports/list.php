@@ -62,6 +62,21 @@ try {
         $sql = "
             SELECT m.merchant_id, m.merchant_name AS merchant, m.merchant_type AS type, m.wallet,
                    m.fixed_percentage AS discount,
+                   COALESCE((
+                       SELECT SUM(pt.points)
+                       FROM purchases admin_purchase
+                       JOIN points pt ON (
+                           pt.purchase_id = admin_purchase.id OR
+                           (admin_purchase.transaction_id IS NOT NULL AND pt.reference_id = admin_purchase.transaction_id)
+                       )
+                       WHERE pt.role = 'admin'
+                         AND UPPER(admin_purchase.status) IN ('CONFIRMED', 'APPROVED')
+                         AND (
+                           (m.merchant_type = 'shop' AND (admin_purchase.shop_id = m.merchant_id OR admin_purchase.shop_id = m.account_id)) OR
+                           (m.merchant_type = 'service' AND (admin_purchase.service_id = m.merchant_id OR admin_purchase.service_id = m.account_id)) OR
+                           (m.merchant_type = 'seller' AND (admin_purchase.seller_id = m.merchant_id OR admin_purchase.seller_id = m.account_id))
+                         )
+                   ), 0) AS admin_profit,
                    COALESCE(SUM(CASE WHEN UPPER(p.status) IN ('CONFIRMED', 'APPROVED') THEN p.amount ELSE 0 END), 0) AS approved,
                    COALESCE(SUM(CASE WHEN UPPER(p.status) IN ('REJECTED', 'DECLINED') THEN p.amount ELSE 0 END), 0) AS declined,
                    COALESCE(SUM(CASE WHEN UPPER(p.status) = 'PENDING' THEN p.amount ELSE 0 END), 0) AS pending
@@ -76,7 +91,10 @@ try {
             ORDER BY m.merchant_name ASC
         ";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute(["search" => $search, "search_like" => "%{$search}%"]);
+        $stmt->execute([
+            "search" => $search,
+            "search_like" => "%{$search}%",
+        ]);
     } elseif ($report === "merchant-transactions") {
         $sql = "
             SELECT p.id AS purchase_id, c.name AS customer_name, c.phone AS customer_phone,
@@ -97,6 +115,8 @@ try {
             LEFT JOIN customers c ON c.user_id = p.customer_id
             WHERE m.merchant_type = :merchant_type
               AND m.merchant_id = :merchant_id
+              AND (:detail_from_empty = '' OR DATE(p.created_at) >= :detail_from_date)
+              AND (:detail_to_empty = '' OR DATE(p.created_at) <= :detail_to_date)
               AND (:search = '' OR c.name LIKE :search_name OR c.phone LIKE :search_phone)
             ORDER BY p.created_at DESC, p.id DESC
         ";
@@ -104,6 +124,10 @@ try {
         $stmt->execute([
             "merchant_type" => $merchantType,
             "merchant_id" => $merchantId,
+            "detail_from_empty" => $from,
+            "detail_from_date" => $from,
+            "detail_to_empty" => $to,
+            "detail_to_date" => $to,
             "search" => $search,
             "search_name" => "%{$search}%",
             "search_phone" => "%{$search}%",

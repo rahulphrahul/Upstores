@@ -20,6 +20,14 @@ function respond(int $code, array $payload): void
 
 $executiveId = max(0, (int)($_GET["executive_id"] ?? 0));
 $search = trim($_GET["search"] ?? "");
+$from = trim($_GET["from"] ?? "");
+$to = trim($_GET["to"] ?? "");
+
+foreach (["from" => $from, "to" => $to] as $field => $date) {
+    if ($date !== "" && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+        respond(400, ["status" => "error", "message" => "Invalid {$field} date.", "data" => []]);
+    }
+}
 
 $adminPointsSql = "COALESCE((
     SELECT SUM(pt.points)
@@ -29,6 +37,7 @@ $adminPointsSql = "COALESCE((
         (p.transaction_id IS NOT NULL AND pt.reference_id = p.transaction_id)
     )
     WHERE pt.role = 'admin'
+      AND UPPER(p.status) IN ('CONFIRMED', 'APPROVED')
       AND (
         p.shop_id IN (SELECT s.id FROM shops s WHERE s.executive_id = e.id)
         OR p.shop_id IN (SELECT s.user_id FROM shops s WHERE s.executive_id = e.id)
@@ -46,7 +55,7 @@ try {
                    (SELECT COUNT(*) FROM shops s WHERE s.executive_id = e.id) AS shops_count,
                    (SELECT COUNT(*) FROM services s WHERE s.executive_id = e.id) AS services_count,
                    (SELECT COUNT(*) FROM sellers s WHERE s.executive_id = e.id) AS sellers_count,
-                   {$adminPointsSql} AS admin_points
+                   {$adminPointsSql} AS admin_profit
             FROM executives e
             LEFT JOIN users u ON u.id = e.user_id
             WHERE e.id = :executive_id
@@ -82,6 +91,8 @@ try {
                 WHERE s.executive_id = :seller_executive_id
             ) merchants
             WHERE (:search_name = '' OR merchant_name LIKE :name_like OR phone LIKE :phone_like OR email LIKE :email_like)
+              AND (:from_empty = '' OR DATE(created_at) >= :from_date)
+              AND (:to_empty = '' OR DATE(created_at) <= :to_date)
             ORDER BY merchant_type ASC, merchant_name ASC
         ");
         $like = "%{$search}%";
@@ -93,6 +104,10 @@ try {
             "name_like" => $like,
             "phone_like" => $like,
             "email_like" => $like,
+            "from_empty" => $from,
+            "from_date" => $from,
+            "to_empty" => $to,
+            "to_date" => $to,
         ]);
         $merchants = $merchantStmt->fetchAll(PDO::FETCH_ASSOC);
         respond(200, ["status" => "success", "data" => [
@@ -106,7 +121,7 @@ try {
                (SELECT COUNT(*) FROM shops s WHERE s.executive_id = e.id) AS shops_count,
                (SELECT COUNT(*) FROM services s WHERE s.executive_id = e.id) AS services_count,
                (SELECT COUNT(*) FROM sellers s WHERE s.executive_id = e.id) AS sellers_count,
-               {$adminPointsSql} AS admin_points
+               {$adminPointsSql} AS admin_profit
         FROM executives e
         LEFT JOIN users u ON u.id = e.user_id
         WHERE (:search = '' OR u.name LIKE :name_like OR u.phone LIKE :phone_like OR u.email LIKE :email_like)

@@ -17,7 +17,9 @@
 .reports-note { margin: 20px 5px 0; padding: 11px; border-radius: 8px; background: #f7f9f7; color: #829087; font-size: 10px; line-height: 1.55; }
 .reports-content-heading { display: flex; align-items: center; justify-content: space-between; padding: 19px 20px 15px; }
 .reports-content-heading h2 { margin: 5px 0 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
-.reports-back { display: inline-flex; align-items: center; gap: 5px; margin: 0 0 9px; padding: 0; border: 0; background: none; color: #34825b; font-size: 10px; font-weight: 650; cursor: pointer; }
+.reports-content-heading > div { min-width: 0; }
+.reports-back { display: flex; width: fit-content; align-items: center; gap: 5px; margin: 0 0 12px; padding: 0; border: 0; background: none; color: #34825b; font-size: 10px; font-weight: 650; line-height: 1.4; cursor: pointer; }
+.reports-content-heading .reports-eyebrow { display: block; line-height: 1.4; }
 .reports-merchant-summary { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; padding: 0 20px 16px; }
 .reports-merchant-summary > div { display: flex; min-width: 0; flex-direction: column; gap: 6px; padding: 11px; border: 1px solid #e8efea; border-radius: 8px; background: #fbfdfb; }
 .reports-executive-summary { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -58,7 +60,13 @@
 .reports-empty { padding: 38px 15px; color: #849188; text-align: center; font-size: 12px; }
 .reports-table-footer { display: flex; align-items: center; gap: 4px; padding: 12px 20px; border-top: 1px solid var(--reports-line); color: #839087; font-size: 10px; }
 .reports-table-footer strong { color: #435b4c; }
-.reports-table-footer span { margin-left: auto; }
+.reports-page-size { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; color: #627168; }
+.reports-page-size select { width: 58px; min-height: 28px !important; height: 28px; padding: 3px 20px 3px 8px; appearance: none; -webkit-appearance: none; border: 1px solid #dfe8e2; border-radius: 6px; background-color: #fff; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23435b4c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 6px center; color: #435b4c; font-size: 10px; line-height: 1; }
+.reports-table-footer .reports-live-label { margin-left: auto; }
+.reports-pagination { display: flex; align-items: center; gap: 9px; margin-left: auto; color: #627168; }
+.reports-pagination button { padding: 5px 9px; border: 1px solid #dfe8e2; border-radius: 6px; background: #fff; color: #435b4c; font-size: 10px; cursor: pointer; }
+.reports-pagination button:disabled { color: #aab4ad; background: #f7f9f7; cursor: not-allowed; }
+.reports-pagination + .reports-live-label { margin-left: 8px; }
 @media (max-width: 900px) { .reports-workspace { grid-template-columns: 1fr; } .reports-list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 11px; } .reports-list-label { width: 100%; padding-bottom: 5px; } .reports-list-item { width: auto; } .reports-note { display: none; } .reports-merchant-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .reports-heading { margin-bottom: 17px; } .reports-heading h1 { font-size: 23px; } .reports-heading-icon { width: 40px; height: 40px; } .reports-content-heading { padding: 15px; } .reports-toolbar { align-items: stretch; flex-direction: column; padding: 11px 15px; } .reports-search { width: 100%; } .reports-content-heading h2 { font-size: 15px; } .reports-dates label { flex: 1; } .reports-dates input { min-width: 0; width: 100%; } .reports-merchant-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 15px 13px; } }
 @media print { .reports-list, .reports-heading-icon, .reports-export, .reports-toolbar { display: none !important; } .reports-workspace { display: block; } .reports-content { border: 0; box-shadow: none; } }

@@ -42,8 +42,8 @@ export const getReportData = async ({ report, search = "", from = "", to = "", m
   return payload.data || [];
 };
 
-export const getExecutivesReport = async ({ executiveId = "", search = "" } = {}) => {
-  const params = new URLSearchParams({ search });
+export const getExecutivesReport = async ({ executiveId = "", search = "", from = "", to = "" } = {}) => {
+  const params = new URLSearchParams({ search, from, to });
   if (executiveId) params.set("executive_id", executiveId);
   const res = await fetch(`${BASE_URL}/admin/reports/executives.php?${params.toString()}`);
   const payload = await res.json();
