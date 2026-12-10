@@ -236,7 +236,7 @@ const imageArray = images && images.length >0
     >
       <QRCodeCanvas
         id="shop-qr"
-        value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+        value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
           shop.scanner_code?.[0]?.scanner_code || ""
         )}&type=shop`}
         size={190}
@@ -269,7 +269,7 @@ onClick={async () => {
   const centerX = pdfSize / 2;
 
   // ===== QR VALUE =====
-  const qrValue = `https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+  const qrValue = `https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
     shop.scanner_code[0].scanner_code
   )}&type=shop`;
 
@@ -436,7 +436,7 @@ onClick={async () => {
   <div className="qr-zoom-overlay" onClick={() => setQrZoom(false)}>
     <div className="qr-zoom-box">
       <QRCodeCanvas
-        value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+        value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
           shop.scanner_code?.[0]?.scanner_code || ""
         )}&type=shop`}
         size={320}

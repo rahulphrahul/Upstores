@@ -423,7 +423,7 @@ const handleSearch = (term) => {
                       </h4>
 
                       <QRCodeCanvas
-                        value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+                        value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
                           selectedService.scanner_code[0].scanner_code
                         )}&type=service`}
                         size={160}

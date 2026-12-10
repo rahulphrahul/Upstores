@@ -1,7 +1,7 @@
 const env = process.env;
 
 export const UPSTORES_BASE_URL =
-  env.REACT_APP_UPSTORES_BASE_URL || "https://semicoloninnovations.in/upstores";
+  env.REACT_APP_UPSTORES_BASE_URL || "https://stage.upstores.in/backend";
 export const API_ROOT_URL =
   env.REACT_APP_API_ROOT_URL || `${UPSTORES_BASE_URL}/api`;
 export const API_BASE_URL =

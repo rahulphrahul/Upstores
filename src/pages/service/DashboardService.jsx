@@ -242,7 +242,7 @@ console.log("ssss",service)
           
           <QRCodeCanvas
             id="service-qr"
-            value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+            value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
               service.scanner_code[0].scanner_code
             )}&type=service`}
             size={190}
@@ -274,7 +274,7 @@ onClick={async () => {
   const centerX = pdfSize / 2;
 
   // ===== QR VALUE =====
-  const qrValue = `https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+  const qrValue = `https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
     service.scanner_code[0].scanner_code
   )}&type=service`;
 
@@ -441,7 +441,7 @@ onClick={async () => {
   >
     <div className="qr-zoom-box">
       <QRCodeCanvas
-        value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+        value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
           service.scanner_code[0]?.scanner_code || ""
         )}&type=service`}
         size={320}

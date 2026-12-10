@@ -455,7 +455,7 @@ function SellerManagement() {
                         </h4>
 
                         <QRCodeCanvas
-                          value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+                          value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
                             selectedSeller.scanner_code[0].scanner_code
                           )}&type=seller`}
                           size={160}

@@ -640,7 +640,7 @@ const imageArray = images && images.length >0
         onClick={() => setShowSellerQrPreview(true)}
       >
         <QRCodeCanvas
-          value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+          value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
             selectedSeller.scanner_code[0].scanner_code
           )}&type=seller`}
           size={160}
@@ -793,7 +793,7 @@ const imageArray = images && images.length >0
   >
     <div className="qr-preview-box">
       <QRCodeCanvas
-        value={`https://semicoloninnovations.in/upstores/api/scanner_qr.php?code=${encodeURIComponent(
+        value={`https://stage.upstores.in/backend/api/scanner_qr.php?code=${encodeURIComponent(
           selectedSeller.scanner_code[0].scanner_code
         )}&type=seller`}
         size={300}
